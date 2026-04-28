@@ -1,0 +1,116 @@
+# ============================================
+# Electron Builder 配置文件
+# 语音交互AI系统 - Windows 桌面应用打包配置
+# ============================================
+
+# 应用基本信息
+appId: com.voice-ai.desktop
+productName: 语音交互AI系统
+copyright: Copyright © 2026
+
+# 目录配置
+directories:
+  output: release
+  buildResources: build
+
+# 需要包含的文件
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - "!**/*.map"
+  - "!**/*.ts"
+  - "!**/node_modules/.cache/**"
+
+# 额外资源（Python 后端）
+extraResources:
+  - from: ../backend-dist/
+    to: backend
+    filter:
+      - "**/*"
+
+# ASAR 打包配置
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/node_modules/sharp/**"
+
+# Windows 平台配置
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: public/icon.svg
+  artifactName: "${productName}-${version}-Setup.${ext}"
+  requestedExecutionLevel: asInvoker
+  # 签名配置（如果有证书）
+  # sign: ./sign.js
+  # signDlls: true
+
+# NSIS 安装程序配置
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 语音交互AI系统
+  installerIcon: public/icon.svg
+  uninstallerIcon: public/icon.svg
+  installerHeaderIcon: public/icon.svg
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  # 安装语言
+  language: 2052  # 简体中文
+  # 安装包大小显示
+  displayLanguageSelector: false
+  # 自定义安装脚本（可选）
+  # include: build/installer.nsh
+  # script: build/installer.nsi
+
+# 发布配置（可选，用于自动更新）
+# publish:
+#   provider: github
+#   owner: your-username
+#   repo: voice-ai-system
+
+# 压缩配置
+compression: maximum
+
+# 文件关联（可选）
+# fileAssociations:
+#   - ext: vai
+#     name: Voice AI Project
+#     description: Voice AI System Project File
+#     icon: public/file-icon.ico
+
+# 协议关联（可选）
+# protocols:
+#   - name: Voice AI Protocol
+#     schemes:
+#       - voiceai
+
+# macOS 配置（如果需要支持 Mac）
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: public/icon.svg
+  category: public.app-category.productivity
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+
+# Linux 配置（如果需要支持 Linux）
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: public/icon.svg
+  category: Utility
+  artifactName: "${productName}-${version}-${arch}.${ext}"

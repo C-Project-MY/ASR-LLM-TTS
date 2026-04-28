@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0E7FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景圆形 -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)"/>
+  
+  <!-- 语音波形 - 中心麦克风图标 -->
+  <g transform="translate(256, 256)">
+    <!-- 麦克风主体 -->
+    <rect x="-30" y="-80" width="60" height="100" rx="30" fill="url(#waveGrad)"/>
+    
+    <!-- 麦克风支架 -->
+    <path d="M-50 30 Q-50 80 0 80 Q50 80 50 30" stroke="url(#waveGrad)" stroke-width="10" fill="none"/>
+    <line x1="0" y1="80" x2="0" y2="120" stroke="url(#waveGrad)" stroke-width="10"/>
+    <line x1="-40" y1="120" x2="40" y2="120" stroke="url(#waveGrad)" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  
+  <!-- AI 声波动画效果（静态表示） -->
+  <g transform="translate(256, 256)" stroke="url(#waveGrad)" stroke-width="4" fill="none" opacity="0.6">
+    <circle r="100" stroke-dasharray="20 10"/>
+    <circle r="130" stroke-dasharray="15 15"/>
+    <circle r="160" stroke-dasharray="10 20"/>
+  </g>
+  
+  <!-- AI 文字标识 -->
+  <text x="256" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="url(#waveGrad)">AI</text>
+</svg>

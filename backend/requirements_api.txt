@@ -1,0 +1,63 @@
+# ============================================
+# API版本精简依赖（无需GPU，CPU即可运行）
+# ============================================
+# 安装方法：
+#   pip install -r requirements_api.txt
+# ============================================
+
+# --- 环境变量管理（从 .env 文件读取 API Key） ---
+python-dotenv>=1.0.0
+
+# --- LLM API 客户端 ---
+openai>=1.0.0
+
+# --- 语音识别 SenseVoice (FunASR) ---
+funasr==1.1.12
+
+# --- 声纹识别 CAM++ (ModelScope) ---
+modelscope==1.15.0
+
+# --- 语音合成 EdgeTTS ---
+edge-tts>=7.0.0
+
+# --- 音频处理 ---
+PyAudio==0.2.14
+webrtcvad-wheels>=2.0.10
+pygame==2.6.1
+numpy>=1.26.0,<2.0
+
+# --- 语种识别 ---
+langid==1.1.6
+langdetect==1.0.9
+
+# --- 拼音转换 ---
+pypinyin==0.53.0
+
+# --- PyTorch（SenseVoice和CAM++需要） ---
+# 注意：PyTorch 不在此文件中安装，由 setup_api.bat 根据是否有GPU选择版本
+# CPU版本：  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+# CUDA 11.8：pip install torch==2.3.1 torchvision==0.18.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cu118
+# CUDA 12.1：pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+
+# --- RAG 检索增强（LangChain + FAISS） ---
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-openai>=0.2.0
+langchain-text-splitters>=0.3.0
+faiss-cpu>=1.7.0
+pypdf>=4.0.0
+docx2txt>=0.8
+python-docx>=1.0.0
+
+# --- 智能工具箱（新闻搜索 / 智能计算 / 规划执行） ---
+ddgs>=6.0.0
+langchain-core>=0.3.0
+
+# --- 其他依赖（funasr/modelscope 会自动安装大部分） ---
+onnxruntime>=1.19.0
+soundfile>=0.12.0
+
+# --- FastAPI Web 服务 ---
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6

@@ -1,0 +1,49 @@
+# ============================================
+# Git Ignore - 前端项目 (Vue + Electron)
+# ============================================
+
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- 构建产物 ---
+dist/
+dist-electron/
+release/
+
+# --- Electron Builder 缓存 ---
+.electron-builder-cache/
+
+# --- 安装包 ---
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.snap
+*.msi
+
+# --- TypeScript 缓存 ---
+*.tsbuildinfo
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- 环境变量 ---
+.env.local
+.env.*.local
+
+# --- 日志 ---
+logs/
+*.log
+
+# --- 临时文件 ---
+*.tmp
+*.temp
+.cache/
